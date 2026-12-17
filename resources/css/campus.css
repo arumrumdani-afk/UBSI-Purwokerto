@@ -1,0 +1,449 @@
+/* Public campus theme. Admin keeps its existing editing interface. */
+.campus-site {
+    --navy: #102e50;
+    --navy-deep: #0b213d;
+    --blue: #245dc1;
+    --ink: #172f4c;
+    --muted: #68798e;
+    --cream: #f4f7fb;
+    --line: #e3eaf2;
+    --gold: #d8bb7d;
+    background: #fff;
+    color: var(--ink);
+}
+.campus-site .container { width: min(1200px, calc(100% - 96px)); }
+.campus-site .button { border-radius: 7px; font-size: 12px; padding: 16px 22px; min-height: 51px; }
+.campus-site .button-small { min-height: 41px; padding: 11px 17px; font-size: 10px; }
+.campus-site .button:hover { transform: none; }
+.campus-site .circle-arrow { border-radius: 7px; }
+.campus-site .eyebrow { font-size: 10px; letter-spacing: .17em; }
+.campus-site .brand strong { font-size: 14px; letter-spacing: .035em; }
+.campus-site .brand small { letter-spacing: .2em; font-size: 8px; }
+.campus-site .main-nav { gap: 23px; }
+.campus-site .main-nav > a:not(.button) { font-size: 11px; }
+.campus-site .main-nav > a.active:after { background: var(--gold); }
+.campus-site .header-inner { height: 86px; }
+.campus-site .site-header { border-color: var(--line); }
+.campus-site .eyebrow:empty, .campus-site .section-description:empty { display: none; }
+
+.page-heading {
+    --heading-blue: #1646aa;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 3.1vw, 46px) 0 clamp(42px, 5vw, 72px);
+    background: var(--heading-blue);
+    color: #fff;
+}
+
+.page-heading-photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(72%, 1320px);
+    background: var(--heading-blue);
+    pointer-events: none;
+}
+
+.page-heading-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 59%;
+    mix-blend-mode: luminosity;
+    opacity: .45;
+}
+
+.page-heading-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--heading-blue), #1646aae8 23%, #1646aa36 68%, transparent);
+}
+
+.page-heading .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 11px;
+    margin-bottom: clamp(24px, 3vw, 39px);
+    color: #e3edff;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.page-heading .breadcrumbs a:hover { color: #fff; text-decoration: underline; }
+.page-heading .breadcrumbs a:focus-visible { outline-color: #fff; outline-offset: 3px; }
+
+.page-heading h1 {
+    max-width: 740px;
+    font-size: clamp(34px, 4.9vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
+.page-heading-label {
+    margin-bottom: 11px;
+    color: #e3edff;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.page-heading-label, .page-heading-description { overflow-wrap: anywhere; }
+.page-heading-description, .page-heading-date { display: block; margin-top: 15px; color: #eff4ff; }
+.page-heading-description { max-width: 580px; font-size: 15px; line-height: 1.6; }
+.page-heading-date { font-size: 13px; }
+.page-heading + .section { padding-top: clamp(42px, 5.25vw, 70px); }
+
+@media (max-width: 760px) {
+    .page-heading-photo { width: 100%; }
+    .page-heading-photo img { opacity: .3; }
+    .page-heading-photo::after {
+        background: linear-gradient(90deg, var(--heading-blue), #1646aaad 43%, #1646aa30);
+    }
+}
+
+.floating-contact {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 35;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #087d54;
+    color: #fff;
+    box-shadow: 0 5px 18px #08244c32;
+}
+.floating-contact:hover { background: #066544; }
+
+/* Full-width campus photography with a readable text overlay. */
+.landing-page .site-header { background: transparent; border: 0; backdrop-filter: none; padding: 14px 0; margin-bottom: -104px; }
+.landing-page .header-inner { height: 76px; padding: 0 24px; background: transparent; border: 1px solid transparent; border-radius: 12px; box-shadow: none; transition: background-color .18s ease, box-shadow .18s ease; }
+.landing-page .site-header.is-scrolled .header-inner { background: #fff; border-color: #edf1f6; box-shadow: 0 8px 25px #09213e0c; }
+.landing-page .site-header .brand strong { color: #183653; }
+.landing-page .site-header .brand small { color: #8291a3; }
+.landing-page .main-nav > a:not(.button) { color: #647286; padding-top: 27px; padding-bottom: 27px; }
+.landing-page .main-nav > a.active:not(.button), .landing-page .main-nav > a:not(.button):hover { color: #245dc1; }
+.landing-page .main-nav > a.active:after { bottom: 17px; }
+.landing-page .nav-apply { background: #245dc1; color: #fff; border-color: #245dc1; border-radius: 30px; }
+.landing-page .nav-apply:hover { background: #153f84; border-color: #153f84; }
+.landing-page .menu-toggle { color: #183653; }
+.landing-page .hero { background: #0b213d; overflow: visible; color: #fff; isolation: isolate; }
+.landing-page .hero-slide { position: relative; isolation: isolate; overflow: hidden; }
+.landing-page .hero-full-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 59%; z-index: -2; }
+.landing-page .hero-slide:after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #061a32dc 0%, #061a3238 55%, transparent 80%), linear-gradient(180deg, #ffffffc4 0%, #ffffff24 24%, transparent 45%), linear-gradient(90deg, #071b3466, transparent 65%); pointer-events: none; }
+.landing-page .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: end; gap: 90px; min-height: clamp(650px, calc(100svh - 80px), 820px); padding: 135px 0 72px; }
+.landing-page .hero-copy { position: relative; padding: 0 0 5px; z-index: 2; }
+.landing-page .hero-copy .eyebrow { font-size: 9px; color: #ddc48f; letter-spacing: .18em; margin-bottom: 27px; }
+.landing-page .hero-copy .tiny-line { background: var(--gold); width: 23px; }
+.landing-page .hero-copy h1 { color: #fbfcff; font-size: clamp(44px, 4.5vw, 62px); font-weight: 500; line-height: 1.14; letter-spacing: -.055em; max-width: 570px; text-wrap: balance; }
+.landing-page .hero-copy > p { color: #e0e8f2; max-width: 440px; font-size: 12px; line-height: 1.95; margin-top: 23px; }
+.landing-page .hero-actions { gap: 27px; margin-top: 30px; }
+.landing-page .hero-actions .button { background: #3772d4; border-color: #3772d4; border-radius: 30px; box-shadow: 0 5px 25px #00000012; }
+.landing-page .hero-actions .button:hover { background: #4b85e4; border-color: #4b85e4; }
+.landing-page .hero-actions .text-link { font-size: 11px; color: #e7eef9; }
+.landing-page .hero-actions .text-link:hover { color: var(--gold); }
+.landing-page .hero-caption { margin-top: 27px; font-size: 10px; color: #c6d3e5; gap: 12px; }
+.landing-page .hero-caption strong { color: #c3d0e1; font-size: 9px; font-weight: 400; }
+.landing-page .caption-icon { background: #ffffff09; border: 1px solid #ffffff13; color: #d8bb7d; width: 35px; height: 35px; border-radius: 50%; }
+.landing-page .banner-controls { position: absolute; bottom: 28px; left: 0; right: 0; z-index: 3; justify-content: flex-end; padding: 0; }
+.landing-page .banner-controls button { color: #92a9c5; }
+.landing-page .banner-controls button[aria-pressed=true] { color: #fff; border-color: var(--gold); }
+
+/* The reference's search card becomes a working academic program finder. */
+.hero-finder { padding: 27px; color: #19324e; background: #fff; border: 1px solid #e6eaf0; border-radius: 15px; box-shadow: 0 18px 55px #06182c20; text-align: left; min-width: 0; }
+.finder-eyebrow { display: block; font-size: 7px; letter-spacing: .16em; color: #97a3b3; margin-bottom: 10px; font-weight: 600; }
+.hero-finder h2 { font-size: 23px; font-weight: 600; letter-spacing: -.045em; line-height: 1.25; margin: 0; color: #19324e; }
+.hero-finder > p { font-size: 10px; color: #8997a9; margin-top: 9px; }
+.hero-finder > label { display: block; font-size: 9px; color: #8996a7; margin: 23px 0 3px; font-weight: 500; }
+.hero-finder > select { display: block; width: 100%; min-width: 0; height: 41px; padding: 8px 0; border: 0; border-bottom: 1px solid #e5eaf1; border-radius: 0; background: #fff; color: #314b6a; font-size: 11px; cursor: pointer; }
+.finder-location { display: flex; gap: 11px; align-items: center; padding: 21px 0 22px; margin-top: 1px; color: #59728f; }
+.finder-location > svg { color: #849bb7; }
+.finder-location > span { display: block; font-size: 10px; color: #62768e; }
+.finder-location small { display: block; font-size: 6px; letter-spacing: .12em; color: #a0aaba; margin-bottom: 4px; }
+.landing-page .hero-finder .finder-submit { width: 100%; border-radius: 30px; min-height: 44px; font-size: 10px; padding: 13px 17px; justify-content: space-between; background: #102e50; border-color: #102e50; color: #fff; }
+.landing-page .hero-finder .finder-submit:hover { background: #245dc1; border-color: #245dc1; }
+.finder-note { display: block; margin-top: 16px; text-align: center; color: #9aa7b8; font-size: 8px; }
+.finder-note > a { color: #5879a4; }
+.finder-note > a:hover { color: #245dc1; }
+.hero-next-anchor { scroll-margin-top: 115px; }
+
+/* Motion changes opacity only, so content and hover geometry remain stable. */
+.landing-page .motion-pending { opacity: .85; }
+.landing-page .motion-pending:focus-within { opacity: 1; }
+.landing-page .hero-finder { transition: box-shadow .25s ease, border-color .25s ease; }
+.landing-page .hero-finder:focus-within { border-color: #b8cce9; box-shadow: 0 18px 55px #06182c28, 0 0 0 3px #e1ecfc66; }
+.landing-page .hero-finder > select { transition: border-color .2s ease, color .2s ease; }
+.landing-page .hero-finder > select:focus { border-bottom-color: #245dc1; }
+.landing-page .button > svg, .landing-page .text-link > svg, .landing-page .circle-arrow > svg { transition: transform .25s ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .landing-page .button:hover > svg { transform: translate(2px, -2px); }
+    .landing-page .finder-submit:hover > svg, .landing-page .text-link:hover > svg { transform: translateX(3px); }
+    .landing-page .program-card:hover .circle-arrow > svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .landing-page .hero-slide.is-active .hero-grid { animation: campus-hero-fade .42s ease-out; }
+    .landing-page .hero-slide.is-active .hero-grid:focus-within,
+    .landing-page:has(:target) .hero-slide.is-active .hero-grid { animation: none; }
+}
+@keyframes campus-hero-fade {
+    from { opacity: .75; }
+    to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .landing-page .motion-pending { opacity: 1; }
+}
+
+/* Feature cards and the campus introduction remain driven by CMS content. */
+.landing-page .benefits-section { padding: 88px 0 84px; background: #fff; border: 0; }
+.landing-page .benefits-section > .container { display: block; }
+.landing-page .benefits-heading { text-align: left; max-width: 650px; margin: 0 0 38px; }
+.landing-page .benefits-heading .eyebrow { justify-content: flex-start; margin-bottom: 15px; font-size: 9px; }
+.landing-page .benefits-heading h2 { font-size: 40px; max-width: 510px; font-weight: 600; line-height: 1.2; }
+.campus-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.campus-benefit-card { background: #fafbfc; border: 1px solid #e9edf2; border-radius: 12px; padding: 29px 27px 30px; text-align: left; transition: transform .2s, border-color .2s; }
+.campus-benefit-card:hover { border-color: #cbd9ed; }
+.benefit-symbol { width: 44px; height: 44px; display: grid; place-items: center; margin: 0 0 23px; background: #e9eff9; color: #3264ae; border-radius: 10px; }
+.campus-benefit-card .prose h2, .campus-benefit-card .prose h3 { font-size: 15px; margin: 0 0 11px; letter-spacing: -.025em; line-height: 1.6; color: #25405e; }
+.campus-benefit-card .prose p { font-size: 11px; line-height: 1.95; color: #7d8a9a; margin: 0; }
+.campus-benefit-card .prose { font-size: 11px; }
+.landing-page .introduction { padding: 85px 0 100px; }
+.landing-page .introduction-grid { grid-template-columns: 1.06fr 1fr; gap: 105px; align-items: center; }
+.landing-page .intro-copy h2 { font-size: 43px; max-width: 450px; line-height: 1.2; font-weight: 600; margin-bottom: 23px; }
+.landing-page .intro-copy .prose { max-width: 450px; font-size: 12px; line-height: 2; }
+.landing-page .intro-copy > .text-link { margin-top: 28px; font-size: 11px; color: #285b9f; gap: 17px; }
+.landing-page .intro-photo { position: relative; padding: 0 0 27px; }
+.landing-page .intro-photo > img { height: 500px; width: 100%; object-fit: cover; border-radius: 15px; }
+.landing-page .image-note { font-size: 8px; color: #8d99aa; }
+.landing-page .image-note .tiny-line { background: var(--gold); }
+.intro-photo-label { display: flex; align-items: center; gap: 13px; position: absolute; right: -22px; bottom: 58px; background: #fff; border: 1px solid #e4ebf5; padding: 18px 24px 18px 18px; border-radius: 10px; box-shadow: 0 15px 45px #152d5014; }
+.intro-label-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 9px; background: #ecf2fb; color: #3467af; }
+.intro-photo-label small { color: #99a4b3; font-size: 7px; letter-spacing: .15em; display: block; margin-bottom: 5px; }
+.intro-photo-label strong { font-size: 12px; color: #2d4562; font-weight: 600; }
+.campus-journey { display: flex; flex-direction: column; margin-top: 25px; max-width: 440px; }
+.campus-journey > a { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid #edf0f5; }
+.campus-journey > a > span { display: grid; place-items: center; width: 32px; height: 32px; color: #9bafca; font-size: 17px; font-weight: 500; letter-spacing: -.04em; flex-shrink: 0; }
+.campus-journey > a > div { flex: 1; }
+.campus-journey strong { display: block; font-size: 11px; color: #3c526c; font-weight: 600; }
+.campus-journey small { display: block; font-size: 9px; color: #98a4b3; margin-top: 3px; }
+.campus-journey > a > svg { width: 15px; color: #9aadc6; }
+.campus-journey > a:hover strong { color: var(--blue); }
+
+/* Image-led academic cards echo the additional architectural reference. */
+.landing-page .programs-section { background: #f5f7fa; color: var(--ink); padding: 84px 0 70px; }
+.landing-page .programs-section .section-heading { display: flex; text-align: left; margin-bottom: 34px; align-items: flex-end; }
+.landing-page .programs-section .section-heading .eyebrow { color: #5277a5; justify-content: flex-start; font-size: 9px; }
+.landing-page .programs-section .section-heading h2 { color: #173653; font-weight: 600; font-size: 40px; max-width: 570px; }
+.landing-page .programs-section .section-description { color: #7c8b9e; margin: 17px 0 0; max-width: 560px; font-size: 12px; }
+.landing-page .programs-section .section-heading > .text-link { color: #245dc1; border: 1px solid #cfdaeb; border-radius: 30px; padding: 12px 17px; margin-top: 0; font-size: 10px; }
+.landing-page .programs-section .program-grid { max-width: none; margin: 0; gap: 25px; }
+.landing-page .programs-section .program-card { background: #fff; color: var(--ink); border-radius: 13px; border: 1px solid #e0e7f0; padding: 24px; overflow: hidden; }
+.landing-page .programs-section .program-card:hover { box-shadow: 0 14px 30px #243d5810; border-color: #b5c8e3; }
+.program-cover { position: relative; overflow: hidden; height: 245px; margin: -24px -24px 25px; background: #e4ebf4; }
+.program-cover > img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.program-card-photo:hover .program-cover > img { transform: scale(1.035); }
+.program-cover-degree { position: absolute; top: 17px; left: 17px; display: flex; align-items: center; gap: 8px; padding: 6px 11px; color: #264f7f; background: #fffffff2; border: 1px solid #ffffffcc; border-radius: 20px; font-size: 9px; }
+.program-cover-degree > span { color: #9daec4; }
+.landing-page .programs-section .program-icon { border-radius: 10px; padding: 13px; background: #eaf1fd; color: #2c61b5; }
+.landing-page .programs-section .program-card h3 { font-weight: 600; font-size: 25px; margin-bottom: 12px; }
+.landing-page .programs-section .program-card > p { font-size: 12px; color: #8090a3; }
+.landing-page .programs-section .degree { font-size: 9px; padding: 5px 9px; background: #f4f7fc; color: #7890b0; border-radius: 4px; }
+.landing-page .programs-section .program-bottom { font-size: 10px; border-color: #e8edf4; color: #4870a6; margin-top: 24px; }
+.landing-page .programs-section .program-note { color: #8c99ab; font-size: 10px; margin-top: 28px; }
+.landing-page .programs-section .program-note a { color: #456994; text-decoration: underline; text-underline-offset: 4px; }
+.landing-page .programs-section .program-note > svg { color: #8298b6; }
+
+/* Editorial campus photography; no stock testimonials or invented statistics. */
+.landing-page .facilities-section { padding: 93px 0 85px; background: #fff; }
+.landing-page .section-heading h2 { font-weight: 650; }
+.landing-page .facilities-section .section-heading { margin-bottom: 36px; }
+.landing-page .facility-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 205px; gap: 18px; }
+.landing-page .facility-tile { border-radius: 12px; grid-column: span 3; }
+.landing-page .facility-tile:first-child { grid-column: span 6; grid-row: span 2; }
+.landing-page .facility-tile:nth-child(4) { grid-column: span 6; }
+.landing-page .facility-tile img { width: 100%; height: 100%; object-fit: cover; }
+.landing-page .facility-tile:after { background: linear-gradient(0deg, #081f3ae0, #081f3a10 65%); }
+.landing-page .facility-tile figcaption { left: 21px; right: 18px; bottom: 20px; }
+.landing-page .facility-tile figcaption > span { font-size: 8px; color: #d5bd89; opacity: 1; }
+.landing-page .facility-tile h3 { font-size: 17px; font-weight: 550; margin-top: 5px; }
+.landing-page .facility-tile:first-child h3 { font-size: 25px; }
+.landing-page .story-image { border-radius: 12px; }
+.landing-page .events-section { background: #f5f8fc; }
+.landing-page .cta-section { background: #fff; overflow: visible; padding-bottom: 90px; }
+.landing-page .cta-section:before { display: none; }
+.landing-page .cta-inner { position: relative; background: #102b48; color: #fff; padding: 68px 65px; gap: 38px; border-radius: 16px; border: 1px solid #183752; overflow: hidden; }
+.landing-page .cta-inner:before { content: ''; position: absolute; width: 310px; height: 310px; border: 1px solid #6d96d320; border-radius: 50%; right: 100px; top: -155px; box-shadow: 0 0 0 35px #739cda07, 0 0 0 70px #739cda05; pointer-events: none; }
+.landing-page .cta-inner > div { position: relative; z-index: 1; }
+.landing-page .cta-section .eyebrow { color: #d6bf8d; font-size: 8px; }
+.landing-page .cta-section h2 { font-size: 51px; font-weight: 500; max-width: 570px; color: #fff; line-height: 1.12; }
+.landing-page .cta-section .prose { color: #99aec7; font-size: 12px; max-width: 480px; }
+.landing-page .cta-section .button-white { background: #fff; color: #153e72; border-color: #fff; border-radius: 30px; }
+.landing-page .cta-section .button-white:hover { background: #e8f0fc; border-color: #e8f0fc; }
+.landing-page .cta-section .cta-contact { color: #a9bdd5; font-size: 9px; }
+.campus-site .site-footer { background: #0b213d; padding-top: 61px; }
+.campus-site .footer-main { gap: 43px; }
+.campus-site .footer-about > p { font-size: 11px; color: #859cb9; }
+.campus-site .footer-main h3 { color: #d8e2f0; font-size: 12px; font-weight: 500; }
+.campus-site .footer-main > div:not(:first-child) > a { font-size: 10px; color: #8ca3bf; }
+.campus-site .footer-main > div:not(:first-child) > a:hover { color: #e0c58d; }
+.campus-site .footer-motto { color: #c7b58f; font-size: 9px; }
+.campus-site .footer-contact p { color: #8ca3bf; font-size: 10px; }
+.campus-site .footer-bottom { color: #6e87a8; border-top-color: #ffffff12; }
+
+@media (min-width: 1700px) {
+    .campus-site .container { width: min(1320px, calc(100% - 120px)); }
+    .landing-page .hero-grid { min-height: 810px; }
+    .landing-page .hero-copy h1 { font-size: 68px; max-width: 650px; }
+}
+@media (max-width: 1200px) {
+    .campus-site .container { width: calc(100% - 72px); }
+    .campus-site .main-nav { gap: 17px; }
+    .campus-site .main-nav > a:not(.button) { font-size: 10px; }
+    .campus-site .brand strong { font-size: 12px; }
+    .campus-site .brand small { font-size: 7px; }
+    .landing-page .hero-grid { min-height: 710px; gap: 55px; grid-template-columns: minmax(0, 1fr) 320px; }
+    .landing-page .hero-copy h1 { font-size: 56px; }
+    .landing-page .introduction-grid { gap: 65px; }
+    .landing-page .intro-copy h2 { font-size: 39px; }
+    .landing-page .intro-photo > img { height: 485px; }
+    .intro-photo-label { right: -15px; padding: 16px; }
+    .landing-page .cta-inner { padding: 48px 45px; }
+    .landing-page .cta-section h2 { font-size: 34px; }
+}
+@media (max-width: 1020px) {
+    .campus-site .main-nav { gap: 14px; }
+    .landing-page .hero-grid { min-height: 700px; gap: 35px; grid-template-columns: minmax(0, 1fr) 305px; }
+    .landing-page .hero-copy h1 { font-size: 46px; }
+    .landing-page .hero-copy > p { font-size: 12px; max-width: 375px; }
+    .landing-page .hero-actions { gap: 20px; flex-wrap: wrap; }
+    .landing-page .hero-actions .button { font-size: 11px; gap: 12px; padding: 14px 17px; }
+    .landing-page .hero-actions .text-link { font-size: 10px; }
+    .landing-page .benefits-section { padding: 70px 0; }
+    .landing-page .benefits-heading h2 { font-size: 34px; }
+    .campus-benefit-grid { gap: 16px; }
+    .campus-benefit-card { padding: 24px 19px; }
+    .campus-benefit-card .prose h3 { font-size: 14px; }
+    .landing-page .introduction-grid { gap: 45px; }
+    .landing-page .intro-copy h2 { font-size: 35px; }
+    .landing-page .intro-photo > img { height: 490px; }
+    .intro-photo-label { right: -10px; padding: 14px; gap: 10px; }
+    .intro-photo-label strong { font-size: 10px; }
+    .intro-label-icon { width: 36px; height: 36px; }
+    .landing-page .facility-grid { grid-auto-rows: 185px; gap: 14px; }
+    .landing-page .facility-tile h3 { font-size: 14px; }
+    .landing-page .facility-tile figcaption { left: 17px; bottom: 17px; }
+    .landing-page .cta-inner { padding: 43px 37px; }
+    .landing-page .cta-section h2 { font-size: 30px; }
+    .landing-page .cta-section .prose { font-size: 11px; }
+    .campus-site .footer-main { gap: 35px; }
+}
+@media (max-width: 760px) {
+    .campus-site .container { width: calc(100% - 40px); }
+    .campus-site .header-inner { height: 75px; }
+    .campus-site .brand strong { font-size: 12px; }
+    .campus-site .brand small { font-size: 6px; }
+    .campus-site .main-nav { top: 75px; gap: 0; }
+    .campus-site .main-nav > a:not(.button) { padding: 14px 10px; font-size: 12px; }
+    .landing-page .site-header { padding: 12px 0; margin-bottom: -91px; }
+    .landing-page .header-inner { height: 67px; width: calc(100% - 28px); padding: 0 15px; border-radius: 9px; }
+    .landing-page .main-nav { top: 83px; left: 14px; right: 14px; background: #fff; border: 1px solid #e6ebf3; border-radius: 10px; box-shadow: 0 18px 25px #020a191f; }
+    .landing-page .main-nav > a:not(.button) { border-color: #edf1f6; color: #68798e; }
+    .landing-page .main-nav > a.active:not(.button) { color: #245dc1; }
+    .landing-page .hero-grid { min-height: 0; padding: 152px 0 78px; grid-template-columns: 1fr; gap: 35px; }
+    .landing-page .hero-full-image { object-position: 56% center; }
+    .landing-page .hero-slide:after { background: linear-gradient(0deg, #071b34e0, #071b3480 65%, transparent 90%), linear-gradient(180deg, #ffffffd6, transparent 24%); }
+    .landing-page .hero-copy .eyebrow { font-size: 8px; margin-bottom: 23px; letter-spacing: .13em; }
+    .landing-page .hero-copy h1 { font-size: clamp(44px, 8.6vw, 61px); max-width: 540px; line-height: 1.15; }
+    .landing-page .hero-copy > p { font-size: 12px; line-height: 1.95; margin-top: 22px; max-width: 475px; }
+    .landing-page .hero-actions { gap: 24px; margin-top: 27px; }
+    .landing-page .hero-actions .button { font-size: 10px; min-height: 47px; padding: 14px 16px; gap: 15px; }
+    .landing-page .hero-actions .text-link { font-size: 10px; gap: 9px; }
+    .landing-page .hero-caption { margin-top: 29px; font-size: 9px; }
+    .landing-page .hero-caption strong { font-size: 8px; }
+    .hero-finder { padding: 25px; width: 100%; max-width: 440px; justify-self: center; border-radius: 13px; }
+    .hero-finder h2 { font-size: 24px; }
+    .hero-finder > label { font-size: 10px; }
+    .hero-finder > select { font-size: 12px; height: 44px; }
+    .hero-finder > p { font-size: 11px; }
+    .finder-location > span { font-size: 11px; }
+    .landing-page .hero-finder .finder-submit { min-height: 46px; font-size: 11px; }
+    .finder-note { font-size: 9px; }
+    .landing-page .benefits-section { padding: 60px 0 43px; }
+    .landing-page .benefits-heading { margin-bottom: 27px; }
+    .landing-page .benefits-heading .eyebrow { font-size: 8px; margin-bottom: 14px; }
+    .landing-page .benefits-heading h2 { font-size: 31px; line-height: 1.25; }
+    .campus-benefit-grid { grid-template-columns: 1fr; gap: 14px; }
+    .campus-benefit-card { text-align: left; padding: 24px; display: flex; align-items: flex-start; gap: 18px; border-radius: 10px; }
+    .benefit-symbol { margin: 0; width: 43px; height: 43px; flex-shrink: 0; border-width: 5px; }
+    .benefit-symbol svg { width: 22px; }
+    .campus-benefit-card .prose h2, .campus-benefit-card .prose h3 { font-size: 14px; margin: 0 0 8px; }
+    .campus-benefit-card .prose p { font-size: 11px; }
+    .landing-page .introduction { padding: 38px 0 60px; }
+    .landing-page .introduction-grid { grid-template-columns: 1fr; gap: 38px; }
+    .landing-page .intro-copy .eyebrow { font-size: 8px; }
+    .landing-page .intro-copy h2 { font-size: 35px; max-width: 400px; margin-bottom: 21px; }
+    .landing-page .intro-copy .prose { font-size: 12px; max-width: 100%; }
+    .landing-page .intro-copy > .text-link { font-size: 10px; }
+    .campus-journey { margin-top: 22px; max-width: 100%; }
+    .campus-journey > a { gap: 13px; padding: 16px 0; }
+    .campus-journey strong { font-size: 11px; }
+    .campus-journey small { font-size: 8px; }
+    .landing-page .intro-photo { margin-right: 9px; padding-bottom: 24px; }
+    .landing-page .intro-photo > img { height: 390px; border-radius: 12px; }
+    .intro-photo-label { right: -9px; bottom: 48px; padding: 15px; }
+    .intro-photo-label strong { font-size: 10px; }
+    .intro-photo-label small { font-size: 6px; }
+    .landing-page .programs-section { padding: 61px 0 49px; }
+    .landing-page .programs-section .section-heading { margin-bottom: 27px; align-items: flex-start; flex-direction: column; }
+    .landing-page .programs-section .section-heading .eyebrow { font-size: 8px; }
+    .landing-page .programs-section .section-heading h2 { font-size: 31px; line-height: 1.25; }
+    .landing-page .programs-section .section-description { font-size: 11px; }
+    .landing-page .programs-section .section-heading > .text-link { font-size: 10px; margin-top: 19px; }
+    .landing-page .programs-section .program-grid { grid-template-columns: 1fr; gap: 17px; }
+    .landing-page .programs-section .program-card { padding: 24px; border-radius: 11px; }
+    .program-cover { height: 220px; }
+    .landing-page .programs-section .program-card h3 { font-size: 25px; }
+    .landing-page .programs-section .program-card > p { font-size: 12px; }
+    .landing-page .programs-section .program-note { font-size: 9px; line-height: 2; }
+    .landing-page .facilities-section { padding: 61px 0; }
+    .landing-page .facilities-section .section-heading { gap: 18px; margin-bottom: 28px; }
+    .landing-page .facilities-section .section-heading h2 { font-size: 32px; }
+    .landing-page .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 13px; }
+    .landing-page .facility-tile { grid-column: span 1; border-radius: 9px; }
+    .landing-page .facility-tile:first-child { grid-column: span 2; grid-row: span 1; height: 260px; }
+    .landing-page .facility-grid { grid-template-rows: 260px; }
+    .landing-page .facility-tile:nth-child(4) { grid-column: span 2; }
+    .landing-page .facility-tile:first-child h3 { font-size: 23px; }
+    .landing-page .facility-tile h3 { font-size: 15px; }
+    .landing-page .facility-tile figcaption { left: 17px; bottom: 17px; }
+    .landing-page .cta-section { padding-bottom: 59px; }
+    .landing-page .cta-inner { padding: 33px 27px 35px; border-radius: 12px; flex-direction: column; align-items: flex-start; gap: 26px; }
+    .landing-page .cta-section h2 { font-size: 36px; line-height: 1.15; }
+    .landing-page .cta-section .prose { font-size: 11px; margin-top: 17px; }
+    .landing-page .cta-section .button-white { font-size: 11px; min-height: 46px; padding: 14px 19px; }
+    .landing-page .cta-section .cta-contact { font-size: 9px; }
+    .campus-site .site-footer { padding-top: 43px; }
+    .campus-site .footer-main { gap: 32px 22px; }
+    .campus-site .footer-about > p { font-size: 11px; }
+    .campus-site .footer-main > div:not(:first-child) > a { font-size: 10px; }
+    .campus-site .footer-contact p { font-size: 11px; max-width: 300px; }
+    .floating-contact { right: 17px; bottom: 17px; width: 50px; height: 50px; }
+}
+@media (max-width: 380px) {
+    .campus-site .container { width: calc(100% - 32px); }
+    .landing-page .hero-copy h1 { font-size: 42px; }
+    .landing-page .hero-actions { gap: 17px; }
+    .landing-page .hero-actions .button { font-size: 9px; gap: 11px; }
+    .landing-page .hero-actions .text-link { font-size: 9px; }
+    .campus-benefit-card { padding: 20px; gap: 14px; }
+    .campus-benefit-card .prose h3 { font-size: 13px; }
+    .landing-page .intro-copy h2 { font-size: 32px; }
+    .landing-page .programs-section .degree { font-size: 8px; padding: 4px 7px; }
+    .landing-page .cta-inner { padding: 29px 23px; }
+    .landing-page .cta-section h2 { font-size: 29px; }
+}
